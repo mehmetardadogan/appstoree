@@ -480,7 +480,21 @@ public final class EncryptedBackupService: @unchecked Sendable {
         }
 
         // 3. Check available disk space for all restored items
-        let totalPlainBytes = manifest.items.reduce(Int64(0)) { $0 + Int64($1.plainByteSize) }
+        guard Set(manifest.items.map(\.id)).count == manifest.items.count,
+              Set(manifest.folders.map(\.id)).count == manifest.folders.count,
+              Set(manifest.notes.map(\.id)).count == manifest.notes.count else {
+            throw BackupError.corruptedArchive
+        }
+        var totalPlainBytes: Int64 = 0
+        let payloadLength = hmacOffset - payloadStartOffset
+        for item in manifest.items {
+            guard item.plainByteSize <= UInt64(Int64.max) - UInt64(totalPlainBytes),
+                  item.payloadByteOffset <= payloadLength,
+                  item.payloadByteLength <= payloadLength - item.payloadByteOffset else {
+                throw BackupError.corruptedArchive
+            }
+            totalPlainBytes += Int64(item.plainByteSize)
+        }
         do {
             try fileStore.verifySufficientSpace(forPlaintextBytes: totalPlainBytes)
         } catch {
@@ -512,21 +526,33 @@ public final class EncryptedBackupService: @unchecked Sendable {
             try? FileManager.default.removeItem(at: stagingDir)
         }
 
+        // Use an isolated, non-autosaving context so failure cannot persist a partial restore.
+        let restoreContext = ModelContext(modelContext.container)
+        restoreContext.autosaveEnabled = false
+        var movedFiles: [URL] = []
+        var didCommit = false
+        defer {
+            if !didCommit {
+                restoreContext.rollback()
+                for url in movedFiles { try? FileManager.default.removeItem(at: url) }
+            }
+        }
+
         // Map old folder IDs to new IDs if collision exists, or preserve UUID if unoccupied
         let targetPartition = keyRing.partitionID
         let existingFolderIDs = Set(
             try modelContext.fetch(
-                FetchDescriptor<VaultFolderRecord>(predicate: #Predicate { $0.vaultPartition == targetPartition })
+                FetchDescriptor<VaultFolderRecord>()
             ).map(\.id)
         )
         let existingItemIDs = Set(
             try modelContext.fetch(
-                FetchDescriptor<VaultItemRecord>(predicate: #Predicate { $0.vaultPartition == targetPartition })
+                FetchDescriptor<VaultItemRecord>()
             ).map(\.id)
         )
         let existingNoteIDs = Set(
             try modelContext.fetch(
-                FetchDescriptor<SecureNoteRecord>(predicate: #Predicate { $0.vaultPartition == targetPartition })
+                FetchDescriptor<SecureNoteRecord>()
             ).map(\.id)
         )
 
@@ -644,7 +670,7 @@ public final class EncryptedBackupService: @unchecked Sendable {
                 createdAt: folder.createdAt,
                 updatedAt: folder.updatedAt
             )
-            modelContext.insert(record)
+            restoreContext.insert(record)
         }
 
         for note in manifest.notes {
@@ -661,25 +687,23 @@ public final class EncryptedBackupService: @unchecked Sendable {
                 createdAt: note.createdAt,
                 updatedAt: note.updatedAt
             )
-            modelContext.insert(record)
+            restoreContext.insert(record)
         }
 
         for staged in stagedItems {
             let relBlob = "blobs/\(staged.newID.uuidString).sbx"
             let destBlob = partitionRoot.appendingPathComponent(relBlob)
-            if FileManager.default.fileExists(atPath: destBlob.path) {
-                try FileManager.default.removeItem(at: destBlob)
-            }
+            guard !FileManager.default.fileExists(atPath: destBlob.path) else { throw BackupError.integrityCheckFailed }
             try FileManager.default.moveItem(at: staged.stagedBlobURL, to: destBlob)
+            movedFiles.append(destBlob)
 
             var relThumb: String?
             if let stagedThumb = staged.stagedThumbURL {
                 let candidateRel = "thumbs/\(staged.newID.uuidString).sbxt"
                 let destThumb = partitionRoot.appendingPathComponent(candidateRel)
-                if FileManager.default.fileExists(atPath: destThumb.path) {
-                    try FileManager.default.removeItem(at: destThumb)
-                }
+                guard !FileManager.default.fileExists(atPath: destThumb.path) else { throw BackupError.integrityCheckFailed }
                 try FileManager.default.moveItem(at: stagedThumb, to: destThumb)
+                movedFiles.append(destThumb)
                 relThumb = candidateRel
             }
 
@@ -705,10 +729,11 @@ public final class EncryptedBackupService: @unchecked Sendable {
                 createdAt: staged.entry.createdAt,
                 updatedAt: staged.entry.updatedAt
             )
-            modelContext.insert(record)
+            restoreContext.insert(record)
         }
 
-        try modelContext.save()
+        try restoreContext.save()
+        didCommit = true
         progress?(1.0)
         SafeLogger.record(.backup, eventCode: "encrypted_backup_restored")
 
@@ -734,3 +759,4 @@ public final class EncryptedBackupService: @unchecked Sendable {
         return data
     }
 }
+

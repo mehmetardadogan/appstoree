@@ -328,6 +328,7 @@ public enum VaultMainTab: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
+    @MainActor
     public func title(using l10n: LocalizationManager) -> String {
         switch self {
         case .dashboard: return l10n.text(.tabDashboard)
