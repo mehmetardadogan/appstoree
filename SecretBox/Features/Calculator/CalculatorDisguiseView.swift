@@ -14,6 +14,7 @@ public struct CalculatorEngine: Sendable {
     public private(set) var accumulator: Double?
     public private(set) var shouldResetDisplayOnNextDigit: Bool = false
     public private(set) var history: [CalculationHistoryRecord] = []
+    private var enteredDigitSequence = ""
 
     public enum Operator: String, Sendable {
         case add = "+"
@@ -26,6 +27,8 @@ public struct CalculatorEngine: Sendable {
 
     public mutating func inputDigit(_ digit: String) {
         guard ("0"..."9").contains(digit) else { return }
+        if shouldResetDisplayOnNextDigit || displayText == "Error" { enteredDigitSequence = "" }
+        if enteredDigitSequence.count < 15 { enteredDigitSequence.append(digit) }
         if shouldResetDisplayOnNextDigit || displayText == "0" || displayText == "Error" {
             displayText = digit
             shouldResetDisplayOnNextDigit = false
@@ -35,6 +38,7 @@ public struct CalculatorEngine: Sendable {
     }
 
     public mutating func inputDecimal() {
+        enteredDigitSequence = ""
         if shouldResetDisplayOnNextDigit || displayText == "Error" {
             displayText = "0."
             shouldResetDisplayOnNextDigit = false
@@ -46,16 +50,18 @@ public struct CalculatorEngine: Sendable {
     }
 
     public mutating func toggleSign() {
+        enteredDigitSequence = ""
         guard let val = Double(displayText), val != 0 else { return }
         displayText = Self.formatNumber(-val)
     }
 
     /// Applies percentage calculation OR triggers the vault authentication gateway if display matches the gateway code.
     public mutating func applyPercentageOrCheckTrigger(gatewayCode: String) -> Bool {
-        if !gatewayCode.isEmpty && displayText == gatewayCode && pendingOperator == nil {
+        if !gatewayCode.isEmpty && enteredDigitSequence == gatewayCode && pendingOperator == nil {
             clearAll()
             return true
         }
+        enteredDigitSequence = ""
         guard let val = Double(displayText) else { return false }
         let computed: Double
         if let acc = accumulator, (pendingOperator == .add || pendingOperator == .subtract) {
@@ -69,6 +75,7 @@ public struct CalculatorEngine: Sendable {
     }
 
     public mutating func selectOperator(_ op: Operator) {
+        enteredDigitSequence = ""
         if let currentVal = Double(displayText) {
             if let existingOp = pendingOperator, let acc = accumulator, !shouldResetDisplayOnNextDigit {
                 if let res = Self.evaluate(lhs: acc, rhs: currentVal, op: existingOp) {
@@ -90,6 +97,7 @@ public struct CalculatorEngine: Sendable {
     }
 
     public mutating func evaluateEquals() {
+        enteredDigitSequence = ""
         guard let op = pendingOperator,
               let lhs = accumulator,
               let rhs = Double(displayText) else { return }
@@ -118,6 +126,7 @@ public struct CalculatorEngine: Sendable {
     }
 
     public mutating func clearAll() {
+        enteredDigitSequence = ""
         displayText = "0"
         accumulator = nil
         pendingOperator = nil
