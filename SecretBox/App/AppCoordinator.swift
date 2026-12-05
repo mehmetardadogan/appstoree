@@ -81,13 +81,13 @@ public struct AppRootCoordinatorView: View {
     @Environment(\.modelContext) private var modelContext
 
     public init(
-        authManager: AuthenticationManager = AuthenticationManager(),
-        vaultVM: VaultSessionViewModel = VaultSessionViewModel(),
-        storeManager: StoreKitManager = StoreKitManager()
+        authManager: AuthenticationManager? = nil,
+        vaultVM: VaultSessionViewModel? = nil,
+        storeManager: StoreKitManager? = nil
     ) {
-        self._authManager = State(initialValue: authManager)
-        self._vaultVM = State(initialValue: vaultVM)
-        self._storeManager = State(initialValue: storeManager)
+        self._authManager = State(initialValue: authManager ?? AuthenticationManager())
+        self._vaultVM = State(initialValue: vaultVM ?? VaultSessionViewModel())
+        self._storeManager = State(initialValue: storeManager ?? StoreKitManager())
     }
 
     public var body: some View {

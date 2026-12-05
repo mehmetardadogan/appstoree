@@ -192,6 +192,41 @@ final class SecretBoxSecurityAndVaultTests: XCTestCase {
     }
 
     // 5 & 7. Multi-Chunk Large Video Stream Encryption, Random-Access Seeking & Corrupted Ciphertext Detection
+    func testUntrustedStreamLengthDoesNotOverflow() throws {
+        var header = Data("SBX1".utf8)
+        header.appendLittleEndian(UInt16(1))
+        header.appendLittleEndian(UInt16(0))
+        header.appendLittleEndian(UInt32(4096))
+        header.appendLittleEndian(UInt64.max)
+        header.appendLittleEndian(UInt64(0))
+        header.append(Data(repeating: 0, count: 20))
+        XCTAssertThrowsError(try SBXStreamHeader.parse(from: header)) { error in
+            XCTAssertEqual(error as? CryptoEngineError, .unexpectedChunkCount)
+        }
+    }
+
+    @MainActor
+    func testUntrustedBackupManifestLengthIsRejected() async throws {
+        let store = VaultFileStore(baseDirectoryURL: tempRootURL.appendingPathComponent("MalformedBackup"))
+        let service = EncryptedBackupService(fileStore: store)
+        let ring = VaultKeyRing(masterKey: try CryptoEngine.generateMasterKey(), partitionID: "malformed")
+        var archive = Data("SBXBK2".utf8)
+        archive.appendLittleEndian(UInt16(1))
+        archive.appendLittleEndian(UInt16(1))
+        archive.appendLittleEndian(UInt32(310_000))
+        archive.append(Data(repeating: 0, count: 32))
+        archive.appendLittleEndian(UInt64.max)
+        archive.append(Data(repeating: 0, count: 128))
+        let url = tempRootURL.appendingPathComponent("malformed.sbxbackup")
+        try archive.write(to: url)
+        do {
+            _ = try await service.restoreEncryptedBackup(from: url, password: "test-password", keyRing: ring, modelContext: modelContainer.mainContext)
+            XCTFail("Untrusted oversized manifest must be rejected")
+        } catch {
+            XCTAssertEqual(error as? BackupError, .corruptedArchive)
+        }
+    }
+
     func testLargeMultiChunkVideoStreamAndCorruptionDetection() throws {
         let master = try CryptoEngine.generateMasterKey()
         let ring = VaultKeyRing(masterKey: master, partitionID: "part_video_test")

@@ -78,8 +78,7 @@ public final class SecureVideoStreamAssetLoader: NSObject, AVAssetResourceLoader
                 if dataRequest.requestsAllDataToEndOfResource {
                     requestedLength = totalLength > startOffset ? (totalLength - startOffset) : 0
                 } else {
-                    // Cap single read burst to 8 MB so AVPlayer loops cleanly without spiking RAM
-                    requestedLength = min(UInt64(max(0, dataRequest.requestedLength)), maxBurst)
+                    requestedLength = UInt64(max(0, dataRequest.requestedLength))
                 }
 
                 let remainingLength = totalLength > startOffset ? totalLength - startOffset : 0
