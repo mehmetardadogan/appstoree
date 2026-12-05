@@ -1,0 +1,569 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		634DC9387188FE303AB29760 /* AppCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2EE39D5A7A6990CD69B821B2 /* AppCoordinator.swift */; };
+		3DC7BDA7FA3F7994C2B9204B /* SecretBoxApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADA8733D46EA8825B5C671E /* SecretBoxApp.swift */; };
+		38376D808DD96CA1F3EC86A7 /* EncryptedBackupService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5D84A799B1A27D6A93BFACEF /* EncryptedBackupService.swift */; };
+		15BBDFBFE022E9DB14CE02A8 /* LiquidGlassModifiers.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8BC9A4DFBD26DF37A0B7EF0 /* LiquidGlassModifiers.swift */; };
+		72072586850660A1317D436A /* ThemeManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB06939D44FF96F808DDED27 /* ThemeManager.swift */; };
+		0B826DD8545C1CE5A3B4D0CC /* LocalizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EF57BEDE4CDEBE8D3ABFBB1 /* LocalizationManager.swift */; };
+		7C917211A8CADEECE836678E /* AuthenticationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67F83638A3209F6BE8C76495 /* AuthenticationManager.swift */; };
+		7AB6F668A74D4E203DF93A39 /* CryptoEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C31A75D5401AE7020EB45718 /* CryptoEngine.swift */; };
+		2E016EABB233985EFA8327EC /* KeychainService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BB4DCDBAB70FF5545D39191 /* KeychainService.swift */; };
+		9584199CC09A7028B11215AC /* SafeLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AA6619BE37FE892266EE363 /* SafeLogger.swift */; };
+		6A16F3282D7DE52E9CCF8AB3 /* ScreenSecurityMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACF9FFED42D821E318E4B904 /* ScreenSecurityMonitor.swift */; };
+		1BD369998EDB15788391B520 /* VaultCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5492F6D3ED98E24466F5523 /* VaultCredentials.swift */; };
+		7AAB464D1474FD1B33B6EC90 /* SecureVideoPlaybackService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6359042E3631BED9B358DB9C /* SecureVideoPlaybackService.swift */; };
+		CE9113D3CC2C9F88C10E2351 /* SwiftDataModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = D483A820396B2CFE1A683605 /* SwiftDataModels.swift */; };
+		F991630DC42C684147E33CBE /* VaultFileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B131B5CB6F9F416DC801817B /* VaultFileStore.swift */; };
+		4D05786DCE53877B11C8617C /* VaultSessionViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = F2FCC814C3292315AB9787BB /* VaultSessionViewModel.swift */; };
+		EBDE337CAC7A3D972A25633F /* StoreKitManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01B6A5D7E595CEE3D8A2BA7A /* StoreKitManager.swift */; };
+		D2A39F58E598394AB9EC4266 /* VaultLockView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE776F334838144A4CAE9E26 /* VaultLockView.swift */; };
+		DC0CB7A155DC5BE426606817 /* BackupRestoreView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF3DBF689CED1E88779F6726 /* BackupRestoreView.swift */; };
+		EF2996DBF4C8145DB5AD059F /* CalculatorDisguiseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFA0EB47DABB21A92E2FE6B9 /* CalculatorDisguiseView.swift */; };
+		FDE0E9E2B0292018B424FD3F /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F00648F3E0BD533BAAC39E80 /* DashboardView.swift */; };
+		CE368FD4C9E902492A2B6D87 /* DocumentVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B7A2977322FC035EF2D7B2 /* DocumentVaultView.swift */; };
+		4EEF331CD4C7C68E5C56519C /* CinematicVaultLaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E481D615FB7B1E3FB4C29DE /* CinematicVaultLaunchView.swift */; };
+		5A97546775015D176B858F7E /* SecureNotesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 204C50DE56D651E2C361D8E1 /* SecureNotesView.swift */; };
+		B3DC39A7475A5E7A7E228675 /* OnboardingFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713539517E2EDB04A5E33A05 /* OnboardingFlowView.swift */; };
+		081E6065F897F98F71571E22 /* PremiumPaywallView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C9D61F15995B2624D378D02 /* PremiumPaywallView.swift */; };
+		BF0722D9BE33D8ABDE080956 /* PhotoVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0603A5A1970E1AE9383AE9D8 /* PhotoVaultView.swift */; };
+		180726AF40B14F419D428031 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8154F818F4D16B99A080619 /* SettingsView.swift */; };
+		DEFCDC3E74E15BA05B828350 /* VideoVaultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD162764298B37CD802D4B04 /* VideoVaultView.swift */; };
+		FDCE143D27FCE12F90446607 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3C46805DA2915BC38F01E839 /* Assets.xcassets */; };
+		A098D1D1F7CCA852A85DC785 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 5E68EE8DF4E90A56CCDB1882 /* PrivacyInfo.xcprivacy */; };
+		6AF0C3D01040336E3917BE79 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D145AA209C4AC77AB94CC7D9 /* Localizable.xcstrings */; };
+		BA836D5DB34B95F93F9FDFD4 /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = C87554934F3E1C9562D29A18 /* InfoPlist.xcstrings */; };
+		85425A5C84D1E39AAEA4F87B /* SecretBoxSecurityAndVaultTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9692023175E5A0AB8F0D14A /* SecretBoxSecurityAndVaultTests.swift */; };
+		AC182B2FEB884F6EBFE8DB92 /* SecretBoxUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C56A13C3E9B0AF96F646531 /* SecretBoxUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		9C3863F7B5959045662744C5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6736D8C907E8C93A7994AFDD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE3ADF7D40FEA7D70A370756;
+			remoteInfo = SecretBox;
+		};
+		00273CD248CAA5CE8DC585C4 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6736D8C907E8C93A7994AFDD /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EE3ADF7D40FEA7D70A370756;
+			remoteInfo = SecretBox;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		2EE39D5A7A6990CD69B821B2 /* AppCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppCoordinator.swift"; path = "SecretBox/App/AppCoordinator.swift"; sourceTree = SOURCE_ROOT; };
+		2ADA8733D46EA8825B5C671E /* SecretBoxApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecretBoxApp.swift"; path = "SecretBox/App/SecretBoxApp.swift"; sourceTree = SOURCE_ROOT; };
+		5D84A799B1A27D6A93BFACEF /* EncryptedBackupService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EncryptedBackupService.swift"; path = "SecretBox/Core/Backup/EncryptedBackupService.swift"; sourceTree = SOURCE_ROOT; };
+		B8BC9A4DFBD26DF37A0B7EF0 /* LiquidGlassModifiers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiquidGlassModifiers.swift"; path = "SecretBox/Core/DesignSystem/LiquidGlassModifiers.swift"; sourceTree = SOURCE_ROOT; };
+		BB06939D44FF96F808DDED27 /* ThemeManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeManager.swift"; path = "SecretBox/Core/DesignSystem/ThemeManager.swift"; sourceTree = SOURCE_ROOT; };
+		9EF57BEDE4CDEBE8D3ABFBB1 /* LocalizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LocalizationManager.swift"; path = "SecretBox/Core/Localization/LocalizationManager.swift"; sourceTree = SOURCE_ROOT; };
+		67F83638A3209F6BE8C76495 /* AuthenticationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AuthenticationManager.swift"; path = "SecretBox/Core/Security/AuthenticationManager.swift"; sourceTree = SOURCE_ROOT; };
+		C31A75D5401AE7020EB45718 /* CryptoEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CryptoEngine.swift"; path = "SecretBox/Core/Security/CryptoEngine.swift"; sourceTree = SOURCE_ROOT; };
+		8BB4DCDBAB70FF5545D39191 /* KeychainService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "KeychainService.swift"; path = "SecretBox/Core/Security/KeychainService.swift"; sourceTree = SOURCE_ROOT; };
+		1AA6619BE37FE892266EE363 /* SafeLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SafeLogger.swift"; path = "SecretBox/Core/Security/SafeLogger.swift"; sourceTree = SOURCE_ROOT; };
+		ACF9FFED42D821E318E4B904 /* ScreenSecurityMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScreenSecurityMonitor.swift"; path = "SecretBox/Core/Security/ScreenSecurityMonitor.swift"; sourceTree = SOURCE_ROOT; };
+		B5492F6D3ED98E24466F5523 /* VaultCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VaultCredentials.swift"; path = "SecretBox/Core/Security/VaultCredentials.swift"; sourceTree = SOURCE_ROOT; };
+		6359042E3631BED9B358DB9C /* SecureVideoPlaybackService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecureVideoPlaybackService.swift"; path = "SecretBox/Core/Storage/SecureVideoPlaybackService.swift"; sourceTree = SOURCE_ROOT; };
+		D483A820396B2CFE1A683605 /* SwiftDataModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SwiftDataModels.swift"; path = "SecretBox/Core/Storage/SwiftDataModels.swift"; sourceTree = SOURCE_ROOT; };
+		B131B5CB6F9F416DC801817B /* VaultFileStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VaultFileStore.swift"; path = "SecretBox/Core/Storage/VaultFileStore.swift"; sourceTree = SOURCE_ROOT; };
+		F2FCC814C3292315AB9787BB /* VaultSessionViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VaultSessionViewModel.swift"; path = "SecretBox/Core/Storage/VaultSessionViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		01B6A5D7E595CEE3D8A2BA7A /* StoreKitManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StoreKitManager.swift"; path = "SecretBox/Core/Store/StoreKitManager.swift"; sourceTree = SOURCE_ROOT; };
+		BE776F334838144A4CAE9E26 /* VaultLockView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VaultLockView.swift"; path = "SecretBox/Features/Authentication/VaultLockView.swift"; sourceTree = SOURCE_ROOT; };
+		FF3DBF689CED1E88779F6726 /* BackupRestoreView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BackupRestoreView.swift"; path = "SecretBox/Features/Backup/BackupRestoreView.swift"; sourceTree = SOURCE_ROOT; };
+		FFA0EB47DABB21A92E2FE6B9 /* CalculatorDisguiseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CalculatorDisguiseView.swift"; path = "SecretBox/Features/Calculator/CalculatorDisguiseView.swift"; sourceTree = SOURCE_ROOT; };
+		F00648F3E0BD533BAAC39E80 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardView.swift"; path = "SecretBox/Features/Dashboard/DashboardView.swift"; sourceTree = SOURCE_ROOT; };
+		B5B7A2977322FC035EF2D7B2 /* DocumentVaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DocumentVaultView.swift"; path = "SecretBox/Features/Documents/DocumentVaultView.swift"; sourceTree = SOURCE_ROOT; };
+		6E481D615FB7B1E3FB4C29DE /* CinematicVaultLaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CinematicVaultLaunchView.swift"; path = "SecretBox/Features/Launch/CinematicVaultLaunchView.swift"; sourceTree = SOURCE_ROOT; };
+		204C50DE56D651E2C361D8E1 /* SecureNotesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecureNotesView.swift"; path = "SecretBox/Features/Notes/SecureNotesView.swift"; sourceTree = SOURCE_ROOT; };
+		713539517E2EDB04A5E33A05 /* OnboardingFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OnboardingFlowView.swift"; path = "SecretBox/Features/Onboarding/OnboardingFlowView.swift"; sourceTree = SOURCE_ROOT; };
+		7C9D61F15995B2624D378D02 /* PremiumPaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PremiumPaywallView.swift"; path = "SecretBox/Features/Paywall/PremiumPaywallView.swift"; sourceTree = SOURCE_ROOT; };
+		0603A5A1970E1AE9383AE9D8 /* PhotoVaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PhotoVaultView.swift"; path = "SecretBox/Features/Photos/PhotoVaultView.swift"; sourceTree = SOURCE_ROOT; };
+		F8154F818F4D16B99A080619 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "SecretBox/Features/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		FD162764298B37CD802D4B04 /* VideoVaultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "VideoVaultView.swift"; path = "SecretBox/Features/Videos/VideoVaultView.swift"; sourceTree = SOURCE_ROOT; };
+		3C46805DA2915BC38F01E839 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "SecretBox/Resources/Assets.xcassets"; sourceTree = SOURCE_ROOT; };
+		5E68EE8DF4E90A56CCDB1882 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "PrivacyInfo.xcprivacy"; path = "SecretBox/Resources/PrivacyInfo.xcprivacy"; sourceTree = SOURCE_ROOT; };
+		D145AA209C4AC77AB94CC7D9 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "Localizable.xcstrings"; path = "SecretBox/Resources/Localizable.xcstrings"; sourceTree = SOURCE_ROOT; };
+		C87554934F3E1C9562D29A18 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; name = "InfoPlist.xcstrings"; path = "SecretBox/Resources/InfoPlist.xcstrings"; sourceTree = SOURCE_ROOT; };
+		052F0692F0E2393BF37C56E0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "SecretBox/Resources/Info.plist"; sourceTree = SOURCE_ROOT; };
+		BDD1BE0B5D1E319161AD346F /* SecretBoxProducts.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; name = "SecretBoxProducts.storekit"; path = "SecretBox/StoreKit/SecretBoxProducts.storekit"; sourceTree = SOURCE_ROOT; };
+		F9692023175E5A0AB8F0D14A /* SecretBoxSecurityAndVaultTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecretBoxSecurityAndVaultTests.swift"; path = "SecretBoxTests/SecretBoxSecurityAndVaultTests.swift"; sourceTree = SOURCE_ROOT; };
+		5C56A13C3E9B0AF96F646531 /* SecretBoxUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SecretBoxUITests.swift"; path = "SecretBoxUITests/SecretBoxUITests.swift"; sourceTree = SOURCE_ROOT; };
+		40479390AEF07B873A1BE804 /* SecretBox.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SecretBox.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		0D01B1372D2874D52CE5BF9C /* SecretBoxTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecretBoxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		40498EAC9FAFCFBAD697C37D /* SecretBoxUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SecretBoxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6EFAB1ECC0D092E20FE51FCD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		CB63B49D73E210C7351CB4F5 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5F0E12A2EBB0BB9CD7DB07A /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				85E82F46B113F94902E933BA /* SecretBox */,
+				4F017DFC5C82F7CF3C920058 /* SecretBoxTests */,
+				F34F8D891CB600726AA95A12 /* SecretBoxUITests */,
+				2F3A6B1E78F896718625FF06 /* Products */,
+			);
+			sourceTree = SOURCE_ROOT;
+		};
+		85E82F46B113F94902E933BA /* SecretBox */ = {
+			isa = PBXGroup;
+			children = (
+				2EE39D5A7A6990CD69B821B2,
+				2ADA8733D46EA8825B5C671E,
+				5D84A799B1A27D6A93BFACEF,
+				B8BC9A4DFBD26DF37A0B7EF0,
+				BB06939D44FF96F808DDED27,
+				9EF57BEDE4CDEBE8D3ABFBB1,
+				67F83638A3209F6BE8C76495,
+				C31A75D5401AE7020EB45718,
+				8BB4DCDBAB70FF5545D39191,
+				1AA6619BE37FE892266EE363,
+				ACF9FFED42D821E318E4B904,
+				B5492F6D3ED98E24466F5523,
+				6359042E3631BED9B358DB9C,
+				D483A820396B2CFE1A683605,
+				B131B5CB6F9F416DC801817B,
+				F2FCC814C3292315AB9787BB,
+				01B6A5D7E595CEE3D8A2BA7A,
+				BE776F334838144A4CAE9E26,
+				FF3DBF689CED1E88779F6726,
+				FFA0EB47DABB21A92E2FE6B9,
+				F00648F3E0BD533BAAC39E80,
+				B5B7A2977322FC035EF2D7B2,
+				6E481D615FB7B1E3FB4C29DE,
+				204C50DE56D651E2C361D8E1,
+				713539517E2EDB04A5E33A05,
+				7C9D61F15995B2624D378D02,
+				0603A5A1970E1AE9383AE9D8,
+				F8154F818F4D16B99A080619,
+				FD162764298B37CD802D4B04,
+				3C46805DA2915BC38F01E839,
+				5E68EE8DF4E90A56CCDB1882,
+				D145AA209C4AC77AB94CC7D9,
+				C87554934F3E1C9562D29A18,
+				052F0692F0E2393BF37C56E0,
+				BDD1BE0B5D1E319161AD346F,
+			);
+			name = SecretBox;
+			sourceTree = SOURCE_ROOT;
+		};
+		4F017DFC5C82F7CF3C920058 /* SecretBoxTests */ = {
+			isa = PBXGroup;
+			children = (
+				F9692023175E5A0AB8F0D14A,
+			);
+			name = SecretBoxTests;
+			sourceTree = SOURCE_ROOT;
+		};
+		F34F8D891CB600726AA95A12 /* SecretBoxUITests */ = {
+			isa = PBXGroup;
+			children = (
+				5C56A13C3E9B0AF96F646531,
+			);
+			name = SecretBoxUITests;
+			sourceTree = SOURCE_ROOT;
+		};
+		2F3A6B1E78F896718625FF06 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				40479390AEF07B873A1BE804 /* SecretBox.app */,
+				0D01B1372D2874D52CE5BF9C /* SecretBoxTests.xctest */,
+				40498EAC9FAFCFBAD697C37D /* SecretBoxUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = SOURCE_ROOT;
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		EE3ADF7D40FEA7D70A370756 /* SecretBox */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D4CB0E4AA83B40D38FF8F334 /* Build configuration list for PBXNativeTarget "SecretBox" */;
+			buildPhases = (
+				4821909E9BF9E73E471FEA84 /* Sources */,
+				6EFAB1ECC0D092E20FE51FCD /* Frameworks */,
+				F667297ED3AB90EAC07798D4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SecretBox;
+			productName = SecretBox;
+			productReference = 40479390AEF07B873A1BE804 /* SecretBox.app */;
+			productType = "com.apple.product-type.application";
+		};
+		677CFB17320A3E490EC422FE /* SecretBoxTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5543892C4FAF94208FF3480F /* Build configuration list for PBXNativeTarget "SecretBoxTests" */;
+			buildPhases = (
+				074FD20A55645783FDDD63BC /* Sources */,
+				CB63B49D73E210C7351CB4F5 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				16DDE834103EDBD3029EFC4E /* PBXTargetDependency */,
+			);
+			name = SecretBoxTests;
+			productName = SecretBoxTests;
+			productReference = 0D01B1372D2874D52CE5BF9C /* SecretBoxTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		0E4B17F6E3A64CACA2F6A8A4 /* SecretBoxUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 49B2BC87AD61977A6D8FC9D4 /* Build configuration list for PBXNativeTarget "SecretBoxUITests" */;
+			buildPhases = (
+				43A4BB43995D71C3E32F34FE /* Sources */,
+				C5F0E12A2EBB0BB9CD7DB07A /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				168A1380B3CF972B1D309563 /* PBXTargetDependency */,
+			);
+			name = SecretBoxUITests;
+			productName = SecretBoxUITests;
+			productReference = 40498EAC9FAFCFBAD697C37D /* SecretBoxUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6736D8C907E8C93A7994AFDD /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					EE3ADF7D40FEA7D70A370756 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					677CFB17320A3E490EC422FE = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = EE3ADF7D40FEA7D70A370756;
+					};
+					0E4B17F6E3A64CACA2F6A8A4 = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = EE3ADF7D40FEA7D70A370756;
+					};
+				};
+			};
+			buildConfigurationList = AE883439A53704486338BDB1 /* Build configuration list for PBXProject "SecretBox" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				tr,
+				Base,
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 2F3A6B1E78F896718625FF06 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EE3ADF7D40FEA7D70A370756 /* SecretBox */,
+				677CFB17320A3E490EC422FE /* SecretBoxTests */,
+				0E4B17F6E3A64CACA2F6A8A4 /* SecretBoxUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F667297ED3AB90EAC07798D4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				FDCE143D27FCE12F90446607,
+				A098D1D1F7CCA852A85DC785,
+				6AF0C3D01040336E3917BE79,
+				BA836D5DB34B95F93F9FDFD4,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4821909E9BF9E73E471FEA84 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				634DC9387188FE303AB29760,
+				3DC7BDA7FA3F7994C2B9204B,
+				38376D808DD96CA1F3EC86A7,
+				15BBDFBFE022E9DB14CE02A8,
+				72072586850660A1317D436A,
+				0B826DD8545C1CE5A3B4D0CC,
+				7C917211A8CADEECE836678E,
+				7AB6F668A74D4E203DF93A39,
+				2E016EABB233985EFA8327EC,
+				9584199CC09A7028B11215AC,
+				6A16F3282D7DE52E9CCF8AB3,
+				1BD369998EDB15788391B520,
+				7AAB464D1474FD1B33B6EC90,
+				CE9113D3CC2C9F88C10E2351,
+				F991630DC42C684147E33CBE,
+				4D05786DCE53877B11C8617C,
+				EBDE337CAC7A3D972A25633F,
+				D2A39F58E598394AB9EC4266,
+				DC0CB7A155DC5BE426606817,
+				EF2996DBF4C8145DB5AD059F,
+				FDE0E9E2B0292018B424FD3F,
+				CE368FD4C9E902492A2B6D87,
+				4EEF331CD4C7C68E5C56519C,
+				5A97546775015D176B858F7E,
+				B3DC39A7475A5E7A7E228675,
+				081E6065F897F98F71571E22,
+				BF0722D9BE33D8ABDE080956,
+				180726AF40B14F419D428031,
+				DEFCDC3E74E15BA05B828350,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		074FD20A55645783FDDD63BC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				85425A5C84D1E39AAEA4F87B,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		43A4BB43995D71C3E32F34FE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AC182B2FEB884F6EBFE8DB92,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		16DDE834103EDBD3029EFC4E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE3ADF7D40FEA7D70A370756 /* SecretBox */;
+			targetProxy = 9C3863F7B5959045662744C5 /* PBXContainerItemProxy */;
+		};
+		168A1380B3CF972B1D309563 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = EE3ADF7D40FEA7D70A370756 /* SecretBox */;
+			targetProxy = 00273CD248CAA5CE8DC585C4 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		9C2C1441415AAD37AB100496 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		1341EAD45B2ADDE2C79C1182 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_NO_COMMON_BLOCKS = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		2523519E7C370BD63727EB55 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = SecretBox/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Debug;
+		};
+		A7BF9F2C5F7A6D048E532229 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = SecretBox/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+			};
+			name = Release;
+		};
+		31C3DBA7B96C073490EE4F92 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecretBox.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecretBox";
+			};
+			name = Debug;
+		};
+		F16E9C7C0E11A969AC9A4EB8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SecretBox.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/SecretBox";
+			};
+			name = Release;
+		};
+		5B063D348273BA1D1584E728 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = SecretBox;
+			};
+			name = Debug;
+		};
+		1F8C1006D85D3C556C6BBDCD /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ardacode.secretbox.uitests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TEST_TARGET_NAME = SecretBox;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AE883439A53704486338BDB1 /* Build configuration list for PBXProject "SecretBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C2C1441415AAD37AB100496 /* Debug */,
+				1341EAD45B2ADDE2C79C1182 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		D4CB0E4AA83B40D38FF8F334 /* Build configuration list for PBXNativeTarget "SecretBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2523519E7C370BD63727EB55 /* Debug */,
+				A7BF9F2C5F7A6D048E532229 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5543892C4FAF94208FF3480F /* Build configuration list for PBXNativeTarget "SecretBoxTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				31C3DBA7B96C073490EE4F92 /* Debug */,
+				F16E9C7C0E11A969AC9A4EB8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		49B2BC87AD61977A6D8FC9D4 /* Build configuration list for PBXNativeTarget "SecretBoxUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5B063D348273BA1D1584E728 /* Debug */,
+				1F8C1006D85D3C556C6BBDCD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6736D8C907E8C93A7994AFDD /* Project object */;
+}

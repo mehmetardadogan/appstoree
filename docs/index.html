@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SecretBox — Gizlilik Politikası & Privacy Policy | ArdaCode</title>
+  <style>
+    :root {
+      --bg-top: #060812;
+      --bg-bottom: #0c1226;
+      --card: rgba(20, 26, 48, 0.78);
+      --border: rgba(139, 92, 246, 0.35);
+      --accent: #8b5cf6;
+      --text: #f3f5fb;
+      --muted: #9aa5be;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      padding: 40px 20px 72px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      background: rgba(139, 92, 246, 0.16);
+      color: #c4b5fd;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    h1 { font-size: 32px; font-weight: 800; letter-spacing: -0.4px; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 15px; }
+    .lang-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 24px 0 32px;
+    }
+    .lang-tabs a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(16px);
+    }
+    h2 { font-size: 22px; margin-bottom: 16px; color: #ddd6fe; }
+    h3 { font-size: 17px; margin: 18px 0 8px; color: #ffffff; }
+    p, li { color: var(--muted); font-size: 15px; }
+    ul { padding-left: 20px; margin: 8px 0 14px; }
+    li { margin-bottom: 6px; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 36px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <span class="badge">ArdaCode • Zero-Server Security</span>
+      <h1>SecretBox — Private Photo &amp; File Vault</h1>
+      <p class="subtitle">Gizlilik Politikası ve Kullanım Koşulları • Privacy Policy &amp; Terms of Use</p>
+      <nav class="lang-tabs">
+        <a href="#tr">Türkçe Metin</a>
+        <a href="#en">English Version</a>
+      </nav>
+    </header>
+
+    <section id="tr" class="card">
+      <h2>Gizlilik Politikası (Türkçe)</h2>
+      <p><strong>Son Güncelleme:</strong> 5 Aralık 2026 • <strong>Bundle ID:</strong> com.ardacode.secretbox</p>
+
+      <h3>1. Sıfır Veri Toplama İlkesi</h3>
+      <p>SecretBox tamamen çevrimdışı çalışan yerel bir dijital kasa uygulamasıdır. Kullanıcı hesabı, e-posta adresi veya telefon numarası talep edilmez. Fotoğraflarınız, videolarınız, belgeleriniz, notlarınız veya PIN kodlarınız hiçbir harici sunucuya gönderilmez ve üçüncü taraflarla paylaşılmaz.</p>
+
+      <h3>2. Şifreleme ve Biyometrik Güvenlik</h3>
+      <ul>
+        <li>Tüm dosyalar ve dosya üst verileri cihazınızda <strong>Apple CryptoKit AES-256-GCM</strong> ile şifrelenir.</li>
+        <li>Şifreleme anahtarları yalnızca bu cihaza özel <strong>Apple Keychain</strong> alanında saklanır.</li>
+        <li>İsteğe bağlı Face ID doğrulaması Apple <strong>LocalAuthentication</strong> sistem API'si ile yürütülür; uygulama biyometrik verilerinize erişmez.</li>
+      </ul>
+
+      <h3>3. İzinler ve Satın Alma İşlemleri</h3>
+      <ul>
+        <li><strong>Kamera ve Fotoğraflar:</strong> Yalnızca seçtiğiniz medyaları şifrelemek veya kendi onayınızla dışarı aktarmak için kullanılır. Orijinal fotoğraflar izniniz ve iOS sistem onayı olmadan asla silinmez.</li>
+        <li><strong>StoreKit 2:</strong> Lifetime Premium (<code>com.ardacode.secretbox.lifetime</code>) ödemeleri doğrudan Apple App Store tarafından işlenir.</li>
+      </ul>
+
+      <h3>4. Veri Saklama Sorumluluğu</h3>
+      <p>Harici sunucu bulunmadığından uygulamanın silinmesi yerel kasa dosyalarını siler. Unutulan PIN veya <code>.sbxbackup</code> yedek parolaları ArdaCode tarafından kurtarılamaz (gizli arka kapı yoktur).</p>
+    </section>
+
+    <section id="en" class="card">
+      <h2>Privacy Policy (English)</h2>
+      <p><strong>Last Updated:</strong> December 5, 2026 • <strong>Developer:</strong> ArdaCode</p>
+
+      <h3>1. Zero Data Collection</h3>
+      <p>SecretBox operates 100% offline on your iPhone and iPad. We do not require registration, email addresses, or phone numbers. Your photos, videos, documents, secure notes, and PIN codes never leave your device and are never shared with third parties. No analytics or advertising SDKs are included.</p>
+
+      <h3>2. On-Device Encryption &amp; Face ID</h3>
+      <ul>
+        <li>All vault files, thumbnails, filenames, and notes are encrypted locally using <strong>Apple CryptoKit AES-256-GCM</strong>.</li>
+        <li>Keys are protected inside device-only <strong>iOS Keychain</strong> storage.</li>
+        <li>Face ID authentication is evaluated exclusively by Apple's <strong>LocalAuthentication</strong> framework; SecretBox never accesses raw biometric data.</li>
+      </ul>
+
+      <h3>3. Permissions &amp; StoreKit 2 Purchases</h3>
+      <ul>
+        <li><strong>Camera &amp; Photos:</strong> Used solely when you import media into your vault or explicitly confirm iOS's system deletion/export prompts.</li>
+        <li><strong>In-App Purchases:</strong> Lifetime Premium (<code>com.ardacode.secretbox.lifetime</code>) is processed exclusively by Apple via StoreKit 2.</li>
+      </ul>
+
+      <h3>4. Data Custody Notice</h3>
+      <p>Because no external server stores copies of your vault, deleting SecretBox removes local vault files, and forgotten PINs or <code>.sbxbackup</code> passwords cannot be recovered by ArdaCode.</p>
+    </section>
+
+    <footer>
+      &copy; 2026 ArdaCode • İletişim / Contact: privacy@ardacode.com
+    </footer>
+  </div>
+</body>
+</html>

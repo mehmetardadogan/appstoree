@@ -1,0 +1,91 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox"
+          }
+        }
+      }
+    },
+    "NSCameraUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox uses the camera solely when you choose to capture photos directly into your encrypted local vault. Photos are never uploaded anywhere."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox kamerayı yalnızca doğrudan şifreli yerel kasanıza fotoğraf çekmek istediğinizde kullanır. Fotoğraflarınız hiçbir sunucuya gönderilmez."
+          }
+        }
+      }
+    },
+    "NSFaceIDUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox uses Face ID to unlock your local encrypted vault quickly without storing your PIN in plaintext."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox, PIN kodunuzu düz metin saklamadan yerel şifreli kasanızın kilidini hızla açmak için Face ID kullanır."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryAddUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox requests permission only when you explicitly choose to export a decrypted photo or video back to your Photo Library."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox bu izni yalnızca şifresi çözülen bir fotoğraf veya videoyu kendi onayınızla Fotoğraflar arşivine dışarı aktarmak istediğinizde kullanır."
+          }
+        }
+      }
+    },
+    "NSPhotoLibraryUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox accesses selected photos and videos to encrypt and import them into your private on-device vault, and only deletes originals if you confirm iOS's system prompt."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SecretBox seçtiğiniz fotoğraf ve videoları şifreleyerek cihaz içi kasanıza aktarır; orijinal dosyaları yalnızca iOS sistem onayını verirseniz siler."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

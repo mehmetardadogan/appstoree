@@ -1,0 +1,125 @@
+# SecretBox (ArdaCode) — Production Codemagic CI/CD Configuration
+# IMPORTANT: Never commit certificates, provisioning profiles, or .p8 API keys to Git.
+# Configure App Store Connect integration & environment group `app_store_credentials` in Codemagic UI.
+
+workflows:
+  secretbox-simulator-ci:
+    name: SecretBox — iOS Simulator Build & XCTest Suite
+    max_build_duration: 45
+    instance_type: mac_mini_m2
+    environment:
+      vars:
+        XCODE_PROJECT: "SecretBox.xcodeproj"
+        XCODE_SCHEME: "SecretBox"
+      xcode: latest
+    triggering:
+      events:
+        - push
+        - pull_request
+      branch_patterns:
+        - pattern: "*"
+          include: true
+    scripts:
+      - name: Verify Toolchain & Install XcodeGen
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+      - name: Generate Deterministic Xcode Project
+        script: |
+          set -euo pipefail
+          xcodegen generate
+      - name: Run Unit & Security Tests on iOS Simulator
+        script: |
+          set -euo pipefail
+          SIM_UDID=$(xcrun simctl list devices available | grep -E "iPhone 16|iPhone 17|iPhone 15" | head -n 1 | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')
+          echo "Using Simulator UDID: $SIM_UDID"
+          xcodebuild test \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -parallel-testing-enabled NO \
+            -resultBundlePath "$CM_BUILD_DIR/TestResults.xcresult" \
+            CODE_SIGNING_ALLOWED=NO
+    artifacts:
+      - $CM_BUILD_DIR/TestResults.xcresult
+
+  secretbox-appstore-release:
+    name: SecretBox — App Store IPA & TestFlight Release
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: ArdaCode_AppStoreConnect
+    environment:
+      groups:
+        - app_store_credentials
+        # Expected secure environment variables inside `app_store_credentials`:
+        # - APP_STORE_CONNECT_ISSUER_ID
+        # - APP_STORE_CONNECT_KEY_IDENTIFIER
+        # - APP_STORE_CONNECT_PRIVATE_KEY
+        # - CERTIFICATE_PRIVATE_KEY (2048-bit RSA key for automatic distribution cert management)
+      vars:
+        BUNDLE_ID: "com.ardacode.secretbox"
+        XCODE_PROJECT: "SecretBox.xcodeproj"
+        XCODE_SCHEME: "SecretBox"
+      xcode: latest
+    triggering:
+      events:
+        - tag
+      tag_patterns:
+        - pattern: "v*"
+          include: true
+    scripts:
+      - name: Install XcodeGen & Generate Project
+        script: |
+          set -euo pipefail
+          xcodebuild -version
+          if ! command -v xcodegen >/dev/null 2>&1; then
+            brew install xcodegen
+          fi
+          xcodegen generate
+      - name: Execute Security & Unit Test Gate Before Signing
+        script: |
+          set -euo pipefail
+          SIM_UDID=$(xcrun simctl list devices available | grep -E "iPhone 16|iPhone 17|iPhone 15" | head -n 1 | sed -E 's/.*\(([0-9A-F-]+)\).*/\1/')
+          xcodebuild test \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -destination "platform=iOS Simulator,id=$SIM_UDID" \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO
+      - name: Initialize Ephemeral Keychain & Fetch App Store Signing Assets
+        script: |
+          set -euo pipefail
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
+          xcode-project use-profiles
+      - name: Increment Build Number from TestFlight Latest
+        script: |
+          set -euo pipefail
+           : "${APP_STORE_APP_ID:?Set numeric App Store Connect app ID}"
+          LATEST_BUILD=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APP_ID")
+          [[ "$LATEST_BUILD" =~ ^[0-9]+$ ]]
+          NEXT_BUILD=$((LATEST_BUILD + 1))
+          agvtool new-version -all "$NEXT_BUILD"
+      - name: Build Signed App Store IPA
+        script: |
+          set -euo pipefail
+          xcode-project build-ipa \
+            --project "$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
+        submit_to_app_store: false
+

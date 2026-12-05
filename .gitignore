@@ -1,0 +1,28 @@
+# Xcode & macOS artifacts
+DerivedData/
+build/
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+xcuserdata/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+.DS_Store
+
+# Strictly exclude code signing keys, certificates & secrets
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.pem
+.env
+.env.*
+secrets/

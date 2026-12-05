@@ -1,0 +1,223 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "auth.error.biometric_failed" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Face ID authentication did not succeed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Face ID kimlik doğrulaması başarısız oldu." } }
+      }
+    },
+    "auth.error.biometric_unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Biometric authentication is not available on this device." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bu cihazda biyometrik doğrulama kullanılamıyor." } }
+      }
+    },
+    "auth.error.duplicate_pin" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Alternative vault PIN must be different from your primary PIN." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Alternatif kasa PIN kodu ana kasa PIN kodundan farklı olmalıdır." } }
+      }
+    },
+    "auth.error.incorrect" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Incorrect PIN. Please try again." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hatalı PIN kodu. Lütfen tekrar deneyin." } }
+      }
+    },
+    "auth.error.incorrect_locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Incorrect PIN. Please wait %lld seconds." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hatalı PIN. Lütfen %lld saniye bekleyin." } }
+      }
+    },
+    "auth.error.keychain" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Secure Keychain storage could not be accessed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Güvenli Keychain depolama alanına erişilemedi." } }
+      }
+    },
+    "auth.error.locked_out" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Too many attempts. Try again in %lld seconds." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Çok fazla hatalı deneme. %lld saniye sonra tekrar deneyin." } }
+      }
+    },
+    "auth.error.not_configured" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault has not been initialized yet." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kasa henüz yapılandırılmadı." } }
+      }
+    },
+    "auth.error.pin_format" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "PIN must contain 6 to 8 digits." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "PIN kodu 6 ile 8 rakam arasında olmalıdır." } }
+      }
+    },
+    "auth.error.pin_mismatch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Entered PIN codes do not match." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Girilen PIN kodları eşleşmiyor." } }
+      }
+    },
+    "backup.error.corrupted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "The selected backup file is damaged or not a valid SecretBox archive." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçilen yedek dosyası bozuk veya geçerli bir SecretBox arşivi değil." } }
+      }
+    },
+    "backup.error.disk_full" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Not enough free storage space to complete backup/restore safely." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Yedekleme veya geri yükleme için cihazda yeterli boş alan yok." } }
+      }
+    },
+    "backup.error.empty" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Your vault currently has no items, folders, or notes to back up." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kasanızda henüz yedeklenecek dosya, klasör veya not bulunmuyor." } }
+      }
+    },
+    "backup.error.integrity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup integrity verification failed. Existing vault data was preserved safely." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Yedek bütünlük doğrulaması başarısız oldu. Mevcut kasa verileriniz güvenle korundu." } }
+      }
+    },
+    "backup.error.password_mismatch" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup passwords do not match." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Yedekleme parolaları eşleşmiyor." } }
+      }
+    },
+    "backup.error.version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup archive version (%u) requires a newer version of SecretBox." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Yedek arşiv sürümü (%u) daha güncel bir SecretBox sürümü gerektiriyor." } }
+      }
+    },
+    "backup.error.weak_password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Backup password must be at least 8 characters long." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Yedekleme parolası en az 8 karakter olmalıdır." } }
+      }
+    },
+    "backup.error.wrong_password" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Incorrect backup password. Without the correct password, backup contents cannot be decrypted." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Hatalı yedek parolası. Doğru parola olmadan yedek içeriğinin şifresi çözülemez." } }
+      }
+    },
+    "crypto.error.auth" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Decryption failed: invalid key or tampered data." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifre çözme başarısız: geçersiz anahtar veya değiştirilmiş veri." } }
+      }
+    },
+    "crypto.error.corrupted" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Encrypted file structure is invalid or corrupted." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifreli dosya yapısı geçersiz veya bozulmuş." } }
+      }
+    },
+    "crypto.error.io" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Encrypted file I/O operation failed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifreli dosya okuma/yazma işlemi başarısız oldu." } }
+      }
+    },
+    "crypto.error.kdf" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Key derivation failed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kriptografik anahtar türetme başarısız oldu." } }
+      }
+    },
+    "crypto.error.rng" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Cryptographic random generator failed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kriptografik rastgele sayı üreteci başarısız oldu." } }
+      }
+    },
+    "crypto.error.version" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Encrypted file version is not supported." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifreli dosya sürümü desteklenmiyor." } }
+      }
+    },
+    "storage.error.disk_full" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Insufficient free storage space on device to safely import this file." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Bu dosyayı güvenle içe aktarmak için cihazda yeterli boş alan yok." } }
+      }
+    },
+    "storage.error.integrity" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Encrypted file failed integrity verification." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifreli dosya bütünlük doğrulamasından geçemedi." } }
+      }
+    },
+    "storage.error.locked" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Vault is currently locked." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Kasa şu anda kilitli." } }
+      }
+    },
+    "storage.error.not_found" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Encrypted file could not be located in the vault." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Şifreli dosya kasada bulunamadı." } }
+      }
+    },
+    "storage.error.unreadable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Selected file could not be read." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Seçilen dosya okunamadı." } }
+      }
+    },
+    "store.error.unavailable" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Product information could not be loaded from the App Store. Please check your connection and try again." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Ürün bilgisi App Store'dan yüklenemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin." } }
+      }
+    },
+    "store.error.verification" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "App Store cryptographic signature verification failed." } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "App Store kriptografik imza doğrulaması başarısız oldu." } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
