@@ -30,12 +30,21 @@ final class SecretBoxUITests: XCTestCase {
         confirmField.typeText("135790")
 
         let ackToggle = app.switches["onboarding_ack_toggle"]
-        if ackToggle.exists {
-            ackToggle.tap()
+        XCTAssertTrue(ackToggle.waitForExistence(timeout: 5))
+        // Reveal the disclosure switch and dismiss the number pad before toggling it.
+        app.swipeUp()
+        if (ackToggle.value as? String) != "1" {
+            ackToggle.coordinate(withNormalizedOffset: CGVector(dx: 0.92, dy: 0.5)).tap()
         }
+        XCTAssertEqual(ackToggle.value as? String, "1")
 
         let createButton = app.buttons["onboarding_create_vault_cta"]
-        XCTAssertTrue(createButton.isEnabled)
+        let ready = XCTNSPredicateExpectation(predicate: NSPredicate(format: "enabled == true"), object: createButton)
+        let screenshot = XCTAttachment(screenshot: app.screenshot())
+        screenshot.name = "Onboarding before vault creation"
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 5), .completed)
         createButton.tap()
 
         // Verify arrival on Security Control Center (Dashboard) and test manual lock + PIN unlock
