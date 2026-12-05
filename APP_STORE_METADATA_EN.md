@@ -44,7 +44,7 @@ Your private memories, confidential documents, and personal notes belong exclusi
 ### IMPORTANT DATA CUSTODY DISCLOSURE
 Because SecretBox operates without cloud servers or recovery backdoors, deleting the app removes local vault data, and forgotten PINs or backup passwords cannot be recovered. Regular encrypted backups are recommended.
 
-Privacy Policy: https://ardacode.github.io/secretbox-privacy/#en  
+Privacy Policy: https://mehmetardadogan.github.io/appstoree/#en  
 Terms of Use (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ---

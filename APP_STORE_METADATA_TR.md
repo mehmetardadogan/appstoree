@@ -44,7 +44,7 @@ Fotoğraflarınızı, 4K videolarınızı, belgelerinizi ve notlarınızı hesap
 ### ÖNEMLİ VERİ SORUMLULUĞU BİLGİSİ
 SecretBox hiçbir verinizi uzak sunucularda yedeklemez ve gizli kurtarma parolası içermez. Uygulamayı silmeden önce şifreli yedek almanız ve PIN/yedek parolalarınızı unutmamanız gerekir.
 
-Gizlilik Politikası: https://ardacode.github.io/secretbox-privacy/#tr  
+Gizlilik Politikası: https://mehmetardadogan.github.io/appstoree/#tr  
 Kullanım Koşulları (Apple Standard EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
 
 ---

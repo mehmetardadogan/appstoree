@@ -34,7 +34,7 @@ Tüm veriler yalnızca cihazınızda tutulduğu için:
 - Ayarlar > *Tüm Kasa Verilerini Kalıcı Olarak Sil* seçeneği ile tüm şifreli dosyalarınızı ve Keychain anahtarlarınızı istediğiniz an silebilirsiniz.
 
 ### 6. İletişim
-Gizlilik politikamızla ilgili sorularınız için: `privacy@ardacode.com`
+Gizlilik politikamızla ilgili sorularınız için: `info@ardacode.com.tr`
 
 ---
 
@@ -66,4 +66,4 @@ Because no cloud server holds copies of your vault:
 - You can permanently erase all vault files and Keychain credentials at any time from Settings > *Permanently Delete All Vault Data*.
 
 ### 6. Contact
-For privacy inquiries: `privacy@ardacode.com`
+For privacy inquiries: `info@ardacode.com.tr`
